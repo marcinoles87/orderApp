@@ -3,6 +3,7 @@ import axios from 'axios'
 function Users({login,stany,setStany,setKoszyk}) {
 
   const [zamowieniaKlienta,setZamowieniaKlienta] = useState([])
+  const [elementZam,setElement] =useState('')
 
   useEffect( () =>{
     console.log('wykonano')
@@ -51,15 +52,16 @@ function Users({login,stany,setStany,setKoszyk}) {
 
       
 
-      console.log(res.data[0].tablica)
-      let newData = res.data[0].tablica.slice(1,184)
+      console.log(res.data.tablica)
+      let newData = res.data[1].tablica.slice(1,184)
       console.log(newData)
       const newData2 = JSON.parse(newData)
-      console.log(newData2)
+      console.log(newData2.NAZWA)
+      setElement(newData2)
+      
       
       
       setZamowieniaKlienta(res.data)
-      console.log(zamowieniaKlienta)
     } )
   }else{
 
@@ -121,6 +123,8 @@ function Users({login,stany,setStany,setKoszyk}) {
                 <p>{item.Klient}</p>
                 <p>{item.id_elementu}</p>
                 <p>{item.tablica}</p>
+                <p>element z objektu : {elementZam.NAZWA} / {elementZam.INDEKS} / ilosc : 1</p>
+               
                
                 </div>
             )
