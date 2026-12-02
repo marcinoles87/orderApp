@@ -63,8 +63,13 @@
 
 .zamowienie-container{
   width: 100%;
+ 
 }
 
+.zamowienie{
+   display: flex;
+  flex-direction: row;
+}
 
 
 /*koszyk*/

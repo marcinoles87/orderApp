@@ -51,10 +51,15 @@ function Users({login,stany,setStany,setKoszyk}) {
     .then( res => {
 
       
+      
 
-      console.log(res.data.tablica)
-      let newData = res.data[1].tablica.slice(1,184)
-      console.log(newData)
+      console.log(res.data)
+
+      res.data.map( (item,index) =>{
+        setZamowieniaKlienta( prev => [...prev,item])
+        console.log(zamowieniaKlienta)
+      })
+      let newData = res.data[0].tablica.slice(1,184)
       const newData2 = JSON.parse(newData)
       console.log(newData2.NAZWA)
       setElement(newData2)
@@ -120,10 +125,10 @@ function Users({login,stany,setStany,setKoszyk}) {
           {zamowieniaKlienta.map( (item,index) =>{
             return(
               <div className='zamowienie' key={index}>
-                <p>{item.Klient}</p>
-                <p>{item.id_elementu}</p>
-                <p>{item.tablica}</p>
-                <p>element z objektu : {elementZam.NAZWA} / {elementZam.INDEKS} / ilosc : 1</p>
+               
+                <p>Nr :{item.id_elementu} / </p>
+                <p>Klient :{item.Klient} / </p>
+                <p>element z objektu : {item.tablica}</p>
                
                
                 </div>
